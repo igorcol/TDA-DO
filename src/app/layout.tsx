@@ -1,9 +1,26 @@
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import type { Metadata } from "next";
+
+// O Viewport controla a cor da barra de status do celular
+export const viewport: Viewport = {
+  themeColor: "#FF5722", // A cor laranja do seu ícone
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1, // Impede o zoom acidental ao clicar em inputs
+};
 
 export const metadata: Metadata = {
   title: "TDA-DO | Motor Pessoal",
-  description: "Fricção zero. Máximo foco.",
+  description: "Máximo foco.",
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "TDA-DO",
+  },
+  icons: {
+    apple: "/apple-icon.png",
+  },
 };
 
 export default function RootLayout({
