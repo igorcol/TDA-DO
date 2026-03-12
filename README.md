@@ -8,9 +8,9 @@ O **TDA-DO** não é um aplicativo de "To-Do List". É um motor tático de execu
 
 A maioria dos aplicativos de produtividade parece um escritório corporativo engessado. Eles te punem pelo que você não fez e te obrigam a preencher formulários gigantescos só para anotar uma ideia. Para uma mente que roda a 200 por hora, isso gera paralisia.
 
-Eu precisava de uma ferramenta que acompanhasse o meu ritmo. Eu acredito que a vida é sobre **criar o futuro ao invés de prever**. E como diz o meu próprio lema: *"Se tamo ai, então precisamo ta ai pra caralho."* Não dá para viver pela metade. Fatores como a minha independência e o desejo constante de destravar meu potencial precisavam de um espelho digital.
+Eu precisava de uma ferramenta que acompanhasse o meu ritmo. 
 
-O TDA-DO é o meu ponto de partida para alinhar minha vida cotidiana com meus grandes objetivos. Sem burocracia. Sem culpa. Só execução.
+O TDA-DO é o meu ponto de partida para alinhar minha vida cotidiana com meus objetivos. Sem burocracia. Só execução.
 
 ---
 
@@ -49,4 +49,3 @@ Arquitetura construída para ser *Serverless*, instantânea e fortemente tipada:
 ---
 
 ### Desenvolvido por Colombini.
-Criando a própria realidade, uma linha de código por vez.
