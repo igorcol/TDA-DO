@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// O motor das suas metas
+model Task {
+  id          String    @id @default(uuid())
+  title       String
+  targetDate  DateTime  @db.Date
+  isCompleted Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  completedAt DateTime?
+
+  @@map("tasks")
+}

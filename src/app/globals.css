@@ -1,26 +1,24 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* A paleta Aura mapeada nativamente para o Tailwind v4 */
+  --color-background: #F9F9F8;
+  --color-foreground: #2D2D2A;
+  --color-surface: #FFFFFF;
+  --color-accent-orange: #FF7E5F;
+  --color-accent-hover: #E66A4D;
+  --color-accent-mint: #4ade80;
+  --color-border-light: #EAEAE8;
+  --color-muted: #8F8F8C;
+
+  /* Sombra premium para os cards e o botão de ação */
+  --shadow-soft: 0 4px 20px -2px rgba(0, 0, 0, 0.03);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }

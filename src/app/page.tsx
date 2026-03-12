@@ -1,65 +1,77 @@
-import Image from "next/image";
+"use client"; // Precisamos do use client aqui agora para pegar a data do navegador
+
+import QuickCapture from "@/components/QuickCapture";
+import TaskCard from "@/components/TaskCard";
+import { Zap, Target } from "lucide-react";
 
 export default function Home() {
+  // Mais pra frente o Supabase vai calcular isso.
+  // Coloquei 1 concluída aqui só para você ver a barra laranja ganhando vida na sua tela.
+  const totalTasks = 3;
+  const completedTasks = 1; 
+  const progress = (completedTasks / totalTasks) * 100;
+
+  // Pegando a data real formatada com a primeira letra maiúscula
+  const today = new Date().toLocaleDateString('pt-BR', { 
+    weekday: 'long', day: 'numeric', month: 'long' 
+  }).replace(/^\w/, (c) => c.toUpperCase());
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main className="py-12 flex flex-col min-h-screen">
+      <header className="mb-10 px-2">
+        {/* Badge Tático de Ancoragem */}
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-surface border border-border-light rounded-full text-xs font-bold text-muted uppercase tracking-wider mb-5 shadow-soft">
+          <Target size={14} className="text-accent-orange" />
+          <span>{today}</span>
+        </div>
+        
+        {/* Título com Impacto */}
+        <div className="flex items-center justify-between mb-6">
+          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-foreground flex items-center gap-3">
+            HOJE
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+          {/* O Ícone de Energia - pulsa sutilmente */}
+          <div className="w-12 h-12 rounded-full bg-accent-orange/10 flex items-center justify-center">
+            <Zap size={24} className="text-accent-orange" />
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* A Barra de Dopamina (Motor de Foco) */}
+        <div className="bg-surface p-4 rounded-2xl border border-border-light shadow-soft">
+          <div className="flex justify-between items-end mb-3">
+            <div>
+              <p className="text-xs font-bold text-muted uppercase tracking-wider mb-1">Motor de Foco</p>
+              <p className="text-sm text-foreground font-medium">
+                <span className="text-accent-orange font-bold text-lg">{completedTasks}</span> de {totalTasks} destruídas
+              </p>
+            </div>
+            <span className="text-xs font-bold text-muted">
+              {Math.round(progress)}%
+            </span>
+          </div>
+          
+          {/* A Barra Física */}
+          <div className="h-2.5 w-full bg-background rounded-full overflow-hidden border border-border-light inset-shadow-sm">
+            <div
+              className="h-full bg-accent-orange transition-all duration-700 ease-out rounded-full relative"
+              style={{ width: `${progress}%` }}
+            >
+              {/* Brilho interno na barra para dar um ar premium */}
+              <div className="absolute top-0 left-0 right-0 bottom-0 bg-white/20" />
+            </div>
+          </div>
         </div>
-      </main>
-    </div>
+      </header>
+      
+      {/* O Campo de Batalha (Lista de Metas) */}
+      <div className="flex-1 flex flex-col pb-24">
+        {/* Deixei um espaço um pouco maior entre os cards agora */}
+        <TaskCard title="Estruturar DB do TDA-DO" isRollover={true} />
+        <TaskCard title="Treino pesado" />
+        <TaskCard title="Revisar material de ADS e organizar a semana" />
+      </div>
+      
+      <QuickCapture />
+    </main>
   );
 }
