@@ -3,6 +3,7 @@ import TaskCard from "@/components/TaskCard";
 import { Zap, Target } from "lucide-react";
 import prisma from "@/lib/prisma";
 import TomorrowSection from "@/components/TomorrowSection";
+import { Task } from "@prisma/client";
 
 export default async function Home() {
   const allTasks = await prisma.task.findMany({
@@ -19,20 +20,20 @@ export default async function Home() {
   };
 
   // 2. O Filtro Corrigido (Hoje e Atrasadas)
-  const activeTasks = allTasks.filter((t) => {
+  const activeTasks = allTasks.filter((t: Task) => {
     if (t.isCompleted) return false;
     return getRealDate(t.targetDate) <= now;
   });
   
   // 3. Metas concluídas HOJE
-  const completedTodayTasks = allTasks.filter((t) => {
+  const completedTodayTasks = allTasks.filter((t: Task) => {
     if (!t.isCompleted || !t.completedAt) return false;
     const completedDate = new Date(t.completedAt);
     return completedDate >= now;
   });
 
   // 4. O Radar do Futuro (Amanhã em diante)
-  const futureTasks = allTasks.filter((t) => {
+  const futureTasks = allTasks.filter((t: Task) => {
     if (t.isCompleted) return false;
     return getRealDate(t.targetDate) > now;
   });
